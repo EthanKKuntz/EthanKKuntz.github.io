@@ -1,0 +1,147 @@
+---
+# ABOUTME: Examines electromagnetic field topology and phenomenal binding.
+# ABOUTME: Presents the induction estimate and the sources behind the argument.
+title: 'Electromagnetic fields and consciousness'
+description: 'Can electromagnetic field topology explain binding and boundaries?'
+pubDate: 'Dec 20 2026'
+---
+
+import './field.css';
+
+Since [late 2021](https://wiki.qri.org/wiki/Eigenmodes_of_Brain_Activity#:~:text=Solving%20the%20Phenomenal%20Binding%20Problem), Andrés Gómez-Emilsson, [Director of Research](https://heart.qri.org/retreats/2026-tepoz/sasha-putilin/jhana-5-romance-with-the-void.html#:~:text=President%20%26%20Director%20of%20Research) at the Qualia Research Institute, has been developing [a hypothesis](https://www.youtube.com/watch?v=g0YID6XV-PQ) that the topology of the electromagnetic field could solve the [binding and boundary problems](https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2023.1233119/full). Binding here is just the question of how we get two distinct chunks of experience, say, vision and sound, to come together in a single experience. Boundaries are the question of how experiences such as mine and yours remain separate. The intent behind the use of EM field topology in particular is to do this in a way that gives sharp and objective boundaries. I don’t think that this is actually necessary to explain our experiences, but for now, I just want to go over the given hypothesis and raise some issues with its physical plausibility.
+
+In their [2023 paper](https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2023.1233119/full#:~:text=the%20release%20of%20twisted%20magnetic%20field%20structures), Andrés and Chris Percy cite a few examples of the causal significance of EM field topology, notably magnetic reconnection and [coronal mass ejections](https://qri.org/blog/my-topological-pocket#:~:text=coronal%20mass%20ejections) on the Sun. Andrés elaborates in a [companion article](https://qri.org/blog/my-topological-pocket#:~:text=the%20case%20of%20field%20topology),
+
+> “…the case of field topology isn’t so delicate [as quantum coherence]. Magnetic reconnection, in particular, takes place at extremely large scales, involving enormous amount of matter and energy, with extremely consequential effects.”
+
+In the [account proposed in the paper](https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2023.1233119/full#:~:text=recruiting%20the%20power%20of%20such%20fields), “there is part of the brain optimised through evolution to generate [topological pockets], recruiting the power of such fields to enhance information processing.”
+
+In a [later article](https://qri.org/blog/coupling-kernels-consciousness#:~:text=This%20isn%E2%80%99t%20just%20correlation) on the relationship between neural activity and EM field topology, Andrés says,
+
+> “This isn’t just correlation: we are talking about a direct causal chain from molecular interaction to conscious experience and back. […] we’re *also* **sculpting the magnetic field** […] The resulting field topology […] acts back on the system as a unified whole through electromagnetic induction. What’s particularly elegant about this mechanism is its scale-invariance. Whether we’re looking at ion channels in a single neuron or large-scale brain networks, the same principles apply.”
+
+It’s true that magnetic field topology has dramatic effects for [solar flares](https://ovsa.njit.edu/data/web/pubs/Fleishman_Science_2020.pdf#page=1). Those magnetic fields are around 10 million times stronger than [those that neurons produce](https://pmc.ncbi.nlm.nih.gov/articles/PMC5744593/), so the analogy does not really buy us much. Fortunately, we do not have to reason by analogy. We can just calculate the effect of the magnetic fields induced by neurons firing.
+
+When a neuron fires, the resulting electric current creates a [changing magnetic field](https://pmc.ncbi.nlm.nih.gov/articles/PMC5150388/#fig02). This magnetic field in turn induces an electric field, which could affect nearby neurons. What we will estimate is the strength of this effect.
+
+<section class="induction">
+
+## How strong is the induced electric field?
+
+| Electric field | Strength (V/m) | Relative to induction |
+| --- | ---: | ---: |
+| Magnetic induction — peak in our model | 0.000000157 | 1× |
+| [Remote stimulation](https://pmc.ncbi.nlm.nih.gov/articles/PMC5354346/#:~:text=the%20remote%20stimulation%20condition) — no detectable reduction in adaptation | 0.03 | 191,000× |
+| Local stimulation — reduced neuronal adaptation | 0.12 | 764,000× |
+| [Natural cortical activity](https://www.sciencedirect.com/science/article/pii/S0896627310004630) — peaks during slow oscillations | 2–4 | 13–25 million× |
+
+*In the same [macaque study](https://pubmed.ncbi.nlm.nih.gov/28137971/), moving the electrodes changed the field strength at the recording site. Both conditions used 10 Hz. Our 100 Hz estimate is shown for scale.*
+
+<details>
+<summary>How I estimated the induced field</summary>
+
+Researchers measured magnetic fields of [several nT inside cat visual cortex](https://pubmed.ncbi.nlm.nih.gov/28844526/). We generously assume a uniform 10 nT field oscillating sinusoidally at 100 Hz across a cortical disk 10 cm in diameter.
+
+B(t) = B₀ sin(2πft)
+
+With the field perpendicular to the disk, [Faraday’s law](https://openstax.org/books/university-physics-volume-2/pages/13-4-induced-electric-fields) and circular symmetry give
+
+2πr <i>E</i><sub>φ</sub> = −πr² dB/dt
+
+The maximum rate of change is
+
+max |dB/dt| = 2πfB₀
+
+giving
+
+<i>E</i><sub>peak</sub> = πrfB₀<br />
+= π × 0.05 × 100 × 10⁻⁸ V/m<br />
+≈ 157 nV/m.
+
+</details>
+
+</section>
+
+Even under generous assumptions, the induced electric field is around a million times weaker than some of the weakest electric fields that have been experimentally shown to modulate brain activity. When the researchers in this experiment reduced their applied field to merely 200,000 times the strength of our (generously) induced field, the effect was no longer detectable. Naturally occurring cortical electric fields are also around 10 million times stronger than the effects we get from magnetic induction.[^1]
+
+I repeatedly raised the field strength issue with Andrés when I worked at/with QRI. The earliest I can recall mentioning this was late 2024, though my notes show I ran the calculation earlier. Given that field topology is core to the [research direction at QRI](https://andrsgmezemilsson.substack.com/p/the-reality-of-wholes-why-the-universe#:~:text=My%20proposal%2C%20developed%20with%20Chris%20Percy)[^2] and this is a basic calculation, I hoped that communicating this would quickly result in either an update away from the hypothesis or a proposed solution. Handling something like this should take closer to 20 minutes than 2 years. Unfortunately, we’re much closer to the latter with no substantive treatment of this objection, so I am posting this myself. It was irresponsible of me to not simply post this two years ago. That’s my bad.
+
+There is another immediate problem with the [proposal](https://qri.org/blog/coupling-kernels-consciousness#:~:text=Specifically%2C%20where%20magnetic%20field%20lines).
+
+> “Specifically, where magnetic field lines ‘loop around’ to form closed pockets, we might find individual moments of experience.”
+
+The issue is the [Earth’s magnetic field](https://www.ncei.noaa.gov/products/geomagnetism-frequently-asked-questions#:~:text=Earth%E2%80%99s%20magnetic%20field%20intensity). The Earth’s field is around 5,000 times stronger than the magnetic field induced by our firing neurons. Magnetic fields superpose, and as a consequence, *there are no closed magnetic field loops inside the brain*.[^3]
+
+*[Earth’s field · Earth-slider.html]*
+
+This gives an emphatic no to these magnetic mechanisms. So what theories do I actually endorse? I find panpsychism to be a pretty compelling starting point for investigation,[^4] even if this does not directly answer anything about the structure of typical experience. Then to talk about perception, memory, attention, etc., we need to abstract over physics. This brings us to a natural split — matter and fields.[^5]
+
+For matter, we have neurons (and glia!) doing their thing, providing machinery and infrastructure to shape the E field for computational purposes. We might reasonably start to model the brain as a network of neurons communicating over synapses, but this immediately misses something important.
+
+Electric fields generated by neurons are strong enough to directly influence other neurons; [one of my favorite experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC6312416/#:~:text=complete%20cut%20through%20the%20whole%20slice) demonstrating this took a piece of hippocampus, cut it in two, and observed waves of neural activity propagating across the gap. Because of things like this, I prefer to use a heavily physicalist lens. Otherwise it’s a bit too easy to accidentally abstract away important implementation details.
+
+So, without matter, we have no scaffolding to shape the field. Without fields, we have no way for bits of matter to interact. But my interest in fields goes beyond their computational role. If we are willing to entertain the idea that experiences can be made of matter, I see no reason to exclude fields from the picture, and plenty of reasons to include them.
+
+In this vein, I’m particularly excited by recent work in the [Steinmetz lab](https://www.science.org/doi/10.1126/science.adx1369) and the [Miller lab](https://doi.org/10.1371/journal.pcbi.1009827) finding [rotating waves](https://doi.org/10.1371/journal.pcbi.1009827.s007) over the cortical surface.[^6] The Steinmetz lab also found corresponding circuitry in the brain, [cut it](https://www.steinmetzlab.net/papers/Ye%20et%20al%20-%202026%20-%20Science.pdf#page=5), and observed a reduction in rotating waves.
+
+*[Cortical waves · Loop Ye-phase-11s.mp4 alongside Ye-Fig2C.png. GIF alternative · Ye-phase-11s.gif]*
+
+*[Ye et al.](https://pubmed.ncbi.nlm.nih.gov/42313947/) · [Figure 2C](https://www.steinmetzlab.net/papers/Ye%20et%20al%20-%202026%20-%20Science.pdf#page=4) · [Wave maps](https://www.steinmetzlab.net/papers/Ye%20et%20al%20-%202026%20-%20Science.pdf#page=3) · [Supplementary movies](https://www.science.org/doi/10.1126/science.adx1369#supplementary-materials)*
+
+*[Reference video (lower right, 0–22 s at 2×)](https://www.youtube.com/watch?v=a6W_wshyf9Q) · [Data](https://doi.org/10.6084/m9.figshare.25884259) · [Code](https://github.com/zhiwen10/YE-et-al-2023-spirals)*
+
+What might the brain be doing with these waves? [Miller et al.](https://doi.org/10.1523/JNEUROSCI.0711-26.2026) have [an interesting proposal](https://pmc.ncbi.nlm.nih.gov/articles/PMC13492466/#:~:text=In%20this%20view%2C%20rhythmic%20electric%20fields), with direct implications for consciousness.
+
+> “In this view, rhythmic electric fields unify and structure cortical activity […]. These wave interactions not only bind distributed neural populations into coherent states but also carry out computations that support flexible thought and control. Consciousness, then, emerges when these dynamic wave patterns bring the cortex into an organized, globally integrated state, one that naturally links and influences widespread activity.
+>
+> […]
+>
+> [Electric field dynamics](https://pmc.ncbi.nlm.nih.gov/articles/PMC13492466/#:~:text=Electric%20field%20dynamics%20offer) offer a low-overhead substrate for organizing and coordinating information across cortical networks. Given strong evolutionary pressure to maximize computation per unit energy, it would be surprising if evolution did not exploit such a built-in analog computing substrate.”
+
+But a classical explanation would not suffice for Andrés. It is not enough that the dynamics give rise to an experience that appears unified to us. He wants the apparent unity of experience to correspond to irreducible physical unity. As he says in a [recent article](https://andrsgmezemilsson.substack.com/p/the-reality-of-wholes-why-the-universe#:~:text=The%20moment%20comes%20as%20a%20package), “A moment of experience isn’t assembled from micro-experiences any more than a quantum coherent state is assembled from independent particles. The moment comes as a package. The unity is primitive and exerts causal power as such.”
+
+This is epistemically shaky. Our introspection has bounded resolution in space and time, affects our experiences, and is a minuscule sliver of all the possible ways of probing what’s going on in our heads. I don’t see a strong reason to jump from the appearance of unity to claiming irreducible physical unity.[^7]
+
+But say we grant irreducible physical unity. Where does this leave us? [As Andrés says](https://andrsgmezemilsson.substack.com/p/fixed-buckets-cant-phenomenally-bind#:~:text=Classical%20fields%2C%20even%20continuous%20ones), “Classical fields, even continuous ones, are still local. The EM field at point A affects point B only by propagating through the intervening space. You can always decompose it into local degrees of freedom. Continuity isn’t holism.”
+
+Given these requirements, we are left with quantum mechanics as the only remotely plausible candidate in known physics. (We are excluding black holes.) As early as [January 2024](https://x.com/algekalipso/status/1750295433354625452), Andrés wrote,
+
+> “Isn{"'"}t consciousness trivially quantum? - a friend asks.
+>
+> My response: The question is not whether it{"'"}s quantum fundamentally (everything is) but whether nontrivial quantum effects are involved in its macroscopic functioning. The latter was quite open to me. Now I{"'"}m at 95-98% certain they most certainly are. Especially pertaining to the Indra{"'"}s Net quality of experience.
+>
+> I honestly still only trust my own inferences here and those of a few people I trust to have the philosophical and emotional sophistication to not fall for common traps. For example yourself! :-) but, say, Christopher Bach or Terrence McKenna{"'"}s personal testimony to me are more pheomenology than anything trustworthy at the object level. They first would need to convince me they are thinking deeply about binding, valence structuralism, etc.”
+
+The problems with quantum mechanical theories of consciousness are extreme and fairly well understood. To give a sense of the scales involved, [Tegmark](https://arxiv.org/abs/quant-ph/9907009) [estimates](https://arxiv.org/pdf/quant-ph/9907009#page=6) that a neuron in a superposition of firing and not firing would decohere in [less than a billionth of a billionth of a second](https://arxiv.org/pdf/quant-ph/9907009#page=8). Of course, one could propose other mechanisms of constructing a coherent superposition over the brain, but these tend to be extremely delicate and require substantial shielding just to get into existence, let alone to use for any computation.
+
+Given the substantial physical difficulties, the absence of a demonstrated mechanism, and the lack of a strong reason to require such a mechanism in the first place, being “95-98% certain” that nontrivial quantum effects are used for the brain’s macroscopic functioning is mind-bogglingly overconfident.
+
+Andrés and Chris [conclude their paper](https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2023.1233119/full#:~:text=The%20full%20three%20stage%20research%20vision) by comparing the ambition to carry out their proposed research program to that of landing a robot on Mars, discovering the Higgs boson, or sequencing the human genome.
+
+I’m sympathetic to ambitions of this scale. The scientific study of extreme states of consciousness and efforts to formalize consciousness itself are extremely important research areas, and QRI has contributed some genuinely interesting [ideas](https://qri.org/blog/hyperbolic-geometry-dmt) and [approaches](https://psychophysics.qri.org/).
+
+But in consciousness research, compelling hypotheses are easy to generate and verification is difficult, which is why I find this state of affairs so frustrating. When we encounter a hypothesis that could generate years of misdirected research and is checkable with 10 minutes of undergraduate physics, we should be quite excited to do so.
+
+[^1]: In [§4.2.4](https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2023.1233119/full#:~:text=Downward%20causation%20from%20a%20weakly) of their paper, Andrés and Chris suggest that the brain near criticality may be sensitive to fine perturbations. This leaves the problem of explaining how and why the brain would separate out and amplify the effects of magnetic induction in the presence of vastly larger electric fields that are already used for coordination.
+
+[^2]: In [a November 2026 post](https://qualiacomputing.com/2026/11/26/expression-support-and-perseverance-building-up-to-a-theory-of-value/#:~:text=EM%20field%20topology%20is%20not%20the%20official%20stance), Andrés says, “EM field topology is not the official stance of me or of QRI.” In January 2026, Andrés also [acknowledged](https://andrsgmezemilsson.substack.com/p/the-reality-of-wholes-why-the-universe#:~:text=strong%20critiques) that there exist substantial criticisms of the proposal and indicated that an empirically grounded update was coming. Given the simplicity of the issues at hand and the magnitude of downstream thought generated, this has little bearing on the critique here.
+
+[^3]: We are speaking from the rest frame of the brain, looking at the total macroscopic field under regular geomagnetic conditions, and talking about loops large enough to potentially affect distributed percepts. Therefore, we neglect relativistic effects, the microscopic loops that can form around [magnetite particles](https://pubmed.ncbi.nlm.nih.gov/1502184/) [roughly 100 nm in diameter](https://ejm.copernicus.org/articles/37/279/2025/#:~:text=single-domain), and other microscopic B field components in the brain.
+
+[^4]: To be clear, I am endorsing panpsychism here not as a predictive or metaphysical claim, but as a methodological preference. We can somewhat safely apply our existing concept of consciousness to many systems we find similar to us, but we don’t understand it well enough to know how far we can extend the concept. Given the moral stakes, I want to investigate what aspects generalize to what physical systems, leaving open the possibility that some of them get down to fundamental physics. And to preempt dualism, insofar as there is an answer to “What is it like to be an atom?”, this would be determined by the ordinary physical description.
+
+[^5]: Technically, [QFT](https://www.youtube.com/watch?v=zNVQfWC_evg) considers matter to be excitations of the underlying fields. The practical abstraction remains natural even if not absolutely sharp.
+
+[^6]: These are waves of excitation and inhibition over the cortical surface. This does not imply that the electric field vectors themselves are circulating. The relevant topology is in the phase of the neural oscillations, which can have nontrivial winding even as the electric field is approximately conservative.
+
+[^7]: This has implications for digital consciousness as well. Andrés holds that minds running on digital computers cannot be conscious in part due to his proposed [requirements on phenomenal binding](https://andrsgmezemilsson.substack.com/p/the-reality-of-wholes-why-the-universe#:~:text=Digital%20computers%2C%20as%20currently%20designed). From [October 2026](https://x.com/algekalipso/status/2108464246476730376),
+
+    “Driver: […] Do you think AIs have consciousness?
+
+    Me: In principle they could. Current AIs constrained by digital hardware? No. I{"'"}d be willing to bet 1 to 1,000 perhaps even 1 to 100,000.
+
+    Driver: I see, that makes sense. But do you think they will ever be conscious?
+
+    Me: Yes, if they start using new hardware, say, based on the electromagnetic fiels or even quantum computing.”
+
+    Given the difficulty of satisfying his constraints in humans, it’s questionable to use them as a basis for ruling out AI consciousness on current hardware with this degree of confidence.
