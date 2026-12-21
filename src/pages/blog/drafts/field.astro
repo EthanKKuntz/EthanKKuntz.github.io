@@ -1,0 +1,12 @@
+---
+// ABOUTME: Serves the field article at its direct review URL.
+// ABOUTME: Uses the blog layout without listing the article in the blog collection.
+import { Content, frontmatter } from '../../../content/blog/drafts/field/index.mdx';
+import BlogPost from '../../../layouts/BlogPost.astro';
+
+const { title, description, pubDate } = frontmatter;
+---
+
+<BlogPost title={title} description={description} pubDate={new Date(pubDate)} privateDraft>
+	<Content />
+</BlogPost>
