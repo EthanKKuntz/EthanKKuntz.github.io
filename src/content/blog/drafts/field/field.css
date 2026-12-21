@@ -111,8 +111,5 @@
 	display: block;
 	width: 100%;
 	margin-bottom: 2em;
-	border: 1px solid var(--rule);
-	border-radius: 4px;
-	box-sizing: content-box;
-	max-width: calc(100% - 2px);
+	border: 0;
 }
