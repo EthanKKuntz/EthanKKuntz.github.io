@@ -70,7 +70,6 @@
 	white-space: nowrap;
 }
 .induction tbody tr:first-child {
-	color: var(--accent);
 	background: #2d6a4f0d;
 	font-weight: 600;
 }
@@ -82,7 +81,6 @@
 }
 .induction summary {
 	cursor: pointer;
-	color: var(--accent);
 	font-weight: 600;
 	padding-block: 0.75em;
 }

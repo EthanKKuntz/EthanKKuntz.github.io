@@ -119,7 +119,7 @@ dot(x,y,S,cell);dot(x,y,S,wall,false,1)
 let F=(X,Y)=>{let q=X*X+Y*Y;return (q<=1?(q-1)/2:.5*Math.log(q))+b*X}
 let levels=[]
 // Contours of the planar stream function. Inside the current the minimum is at (-b,0).
-let base=[-.3432,Math.log(1.16),Math.log(1.82),Math.log(2.55),Math.log(3.28),Math.log(3.93)]
+let base=[-.3432,Math.log(1.16),Math.log(1.82),Math.log(2.55),Math.log(3.28),Math.log(3.75)]
 let mix=Math.min(1,b),bottom=Math.log(Math.sqrt(16+3.5**2))
 for(let j=0;j<8;j++){
  let v=j<6?base[j]:1.76+(j-6)*.32
@@ -145,7 +145,7 @@ for(let lev of levels){
  for(let m=0;m<pts.length;m+=2){
  let X=(j+pts[m][0])*h-4,Y=4-(i+pts[m][1])*h
  c.moveTo(x+X*S,y-Y*S);c.lineTo(x+((j+pts[m+1][0])*h-4)*S,y+((i+pts[m+1][1])*h-4)*S)
- if(i===N/2 && (!ar||X>ar[0])&&Math.abs(X)<3.94)ar=[X,Y]
+ if(i===N/2 && (!ar||X>ar[0])&&Math.abs(X)<3.8)ar=[X,Y]
  }}
  stroke(color,1.7)
  if(ar){let [X,Y]=ar,Q=Math.max(1,X*X+Y*Y);arrow(x+X*S,y-Y*S,Math.atan2(-b-X/Q,-Y/Q),color,5.5)}
@@ -186,6 +186,8 @@ for(let pct of [0,.005,.02,.1,1,100]){
 slider.oninput=()=>render(+slider.value)
 draw('left',0);render(+slider.value)
 if (window.frameElement) {
+  // Keep the full width while the frame adapts to the plot height.
+  document.documentElement.style.overflowY = 'hidden'
   new ResizeObserver(() => {
     window.frameElement.height = Math.ceil(document.body.getBoundingClientRect().height)
   }).observe(document.body, {box: 'border-box'})
