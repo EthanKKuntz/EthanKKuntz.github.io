@@ -1,6 +1,6 @@
 <!-- ABOUTME: Compares magnetic field lines around an axon with and without Earth's field. -->
 <!-- ABOUTME: Shows the modeled field as a nonlinear slider changes the background strength. -->
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What happens to the loops?</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>An axon in Earth’s magnetic field</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Sans:wght@400;500;600;700&display=swap');
 body{
@@ -15,8 +15,7 @@ body{
   padding:clamp(14px,3.2vw,24px);border-block:1px solid var(--rule);
 }
 *{box-sizing:border-box}
-h1{font:400 clamp(24px,4.5vw,33px)/1.15 'DM Serif Display',Georgia,serif;letter-spacing:-.025em;margin:0;color:var(--ink)}
-p{font-size:clamp(14px,2.2vw,16px);margin:6px 0 19px;color:var(--hint)}
+h1{font:400 clamp(24px,4.5vw,33px)/1.15 'DM Serif Display',Georgia,serif;letter-spacing:-.025em;margin:0 0 19px;color:var(--ink);text-wrap:balance}
 .plots{display:grid;grid-template-columns:.7fr 1fr 1fr;gap:var(--gap);font-weight:600;line-height:1.3}
 .plots>div{min-width:0;text-align:center}
 .window{width:100%;position:relative;aspect-ratio:1;background:var(--surface);overflow:hidden;margin-bottom:10px}
@@ -29,7 +28,7 @@ path{fill:var(--blue)}
 .axon-field{color:var(--blue)}.earth-field{color:var(--red)}
 small{display:block;font-size:13px;font-weight:400;color:var(--hint);margin-top:3px}
 .controls{margin-top:18px;padding-top:13px;border-top:1px solid var(--rule);font-variant-numeric:tabular-nums}
-.row,aside{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
 label{font-weight:600;color:var(--ink);font-size:15px}
 output{font-size:19px;font-weight:600;color:var(--red)}
 input{display:block;width:100%;margin:0;appearance:none;background:transparent;height:32px;cursor:ew-resize;accent-color:var(--green)}
@@ -44,13 +43,12 @@ button:last-child{transform:translateX(-78%)}button:last-child:before{left:78%}
 button:hover,a:hover{text-decoration:underline}
 button[aria-pressed=true]{color:var(--green);font-weight:700}
 :is(button,input,a):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-aside{font-size:12px;line-height:1.5;color:var(--hint);margin-top:5px}
+.row span{font-size:13px;color:var(--hint)}
 a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
 @media(max-width:540px){
   .plots{grid-template-columns:1fr 1fr}.axon{display:none}
   .plots,label{font-size:14px}small{font-size:12px}
-  aside{flex-direction:column;align-items:start;gap:1px}
-  p{margin-bottom:14px}.extra{display:none}
+  h1{margin-bottom:14px}.extra{display:none}
   .controls{margin-top:14px}
 }
 @media(pointer:coarse){
@@ -59,8 +57,7 @@ a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
 }
 </style>
 <article>
-<h1>What happens to the loops?</h1>
-<p>In this model, just 0.02% of Earth’s field is enough to eliminate the last closed loop.</p>
+<h1>An axon in Earth’s magnetic field</h1>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
 <filter id="neuron" color-interpolation-filters="sRGB">
   <feMorphology in="SourceAlpha" operator="erode" radius="0.8" result="core"/>
@@ -77,11 +74,13 @@ a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
 <div><div class="window"><canvas id="right" width="744" height="744" aria-label="Combined field lines"></canvas></div><span class="axon-field">Axon</span> + <span class="earth-field">Earth</span><small id="n"></small></div>
 </div>
 <div class="controls">
-<div class="row"><label for="pct">Earth’s field</label><output id="value" for="pct"></output></div>
-<input type="range" id="pct" min="0" max="1000" step="1" value="500">
+<div class="row">
+<span><label for="pct">Earth’s field</label> (≈ <a href="https://pwg.gsfc.nasa.gov/earthmag/magnQ&amp;A6.htm#:~:text=At%20a%20typical%20Earth%20location" target="_blank" rel="noopener">50,000 nT</a>)</span>
+<output id="value" for="pct"></output>
+</div>
+<input type="range" id="pct" min="0" max="1000" step="1" value="500" aria-description="Nonlinear scale. Uniform current toward you, Earth’s field upward.">
 <div class="ticks"></div>
 </div>
-<aside><span>Uniform current toward you · Earth’s field upward</span><span>Nonlinear scale · 100% ≈ <a href="https://pwg.gsfc.nasa.gov/earthmag/magnQ&amp;A6.htm#:~:text=At%20a%20typical%20Earth%20location" target="_blank" rel="noopener">50,000 nT</a></span></aside>
 </article>
 <script>
 const $=id=>document.getElementById(id),pi=Math.PI,T=2*pi,ink='#191b19',gray='#526970',rule='#c4d4d2',paper='#fffdf8'
