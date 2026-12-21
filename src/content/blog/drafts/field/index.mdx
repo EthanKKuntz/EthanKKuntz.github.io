@@ -30,17 +30,8 @@ When a neuron fires, the resulting electric current creates a [changing magnetic
 
 ## How strong is the induced electric field?
 
-| Electric field | Strength (V/m) | Relative to induction |
-| --- | ---: | ---: |
-| Magnetic induction — peak in our model | 0.000000157 | 1× |
-| [Remote stimulation](https://pmc.ncbi.nlm.nih.gov/articles/PMC5354346/#:~:text=the%20remote%20stimulation%20condition) — no detectable reduction in adaptation | 0.03 | 191,000× |
-| Local stimulation — reduced neuronal adaptation | 0.12 | 764,000× |
-| [Natural cortical activity](https://www.sciencedirect.com/science/article/pii/S0896627310004630) — peaks during slow oscillations | 2–4 | 13–25 million× |
-
-*In the same [macaque study](https://pubmed.ncbi.nlm.nih.gov/28137971/), moving the electrodes changed the field strength at the recording site. Both conditions used 10 Hz. Our 100 Hz estimate is shown for scale.*
-
 <details>
-<summary>How I estimated the induced field</summary>
+<summary>Induced field estimation</summary>
 
 Researchers measured magnetic fields of [several nT inside cat visual cortex](https://pubmed.ncbi.nlm.nih.gov/28844526/). We generously assume a uniform 10 nT field oscillating sinusoidally at 100 Hz across a cortical disk 10 cm in diameter.
 
@@ -61,6 +52,13 @@ giving
 ≈ 157 nV/m.
 
 </details>
+
+| Electric field | Strength (V/m) | Relative to induction |
+| --- | ---: | ---: |
+| Magnetic induction — peak in our model | 0.000000157 | 1× |
+| [Remote stimulation](https://pmc.ncbi.nlm.nih.gov/articles/PMC5354346/#:~:text=the%20remote%20stimulation%20condition) (10 Hz) — no detectable change in how prior motion affected firing | 0.03 | 191,000× |
+| [Local stimulation](https://pubmed.ncbi.nlm.nih.gov/28137971/) (10 Hz) — prior motion had less effect on firing | 0.12 | 764,000× |
+| [Natural cortical activity](https://www.sciencedirect.com/science/article/pii/S0896627310004630) — peaks during slow oscillations | 2–4 | 13–25 million× |
 
 </section>
 
