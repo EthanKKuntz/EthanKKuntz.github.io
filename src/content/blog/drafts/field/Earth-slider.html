@@ -2,8 +2,9 @@
 <!-- ABOUTME: Shows the modeled field as a nonlinear slider changes the background strength. -->
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>An axon on Earth</title>
 <style>
-:root{--axon-field:#1456c0;--earth-field:#bd2346}
-.axon img{filter:sepia(1) saturate(2.4) hue-rotate(85deg) brightness(.78) contrast(1.1)}
+:root{--axon-field:#1456c0;--earth-field:#bd2346;--plot-background:#f0f2f5}
+.axon>div{background:var(--plot-background);border-radius:1.1cqw}
+.axon img{filter:sepia(1) saturate(1.6) hue-rotate(85deg) brightness(.64) contrast(1.1)}
 .axon svg{stroke:var(--axon-field)}
 .axon path{fill:var(--axon-field)}
 .axon-field{color:var(--axon-field)}
@@ -49,8 +50,9 @@ aside a{color:#2d6a4f;text-underline-offset:2px;white-space:nowrap}
 <aside>Straight cylinder with uniform current · Earth’s field ≈ <a href="https://pwg.gsfc.nasa.gov/earthmag/magnQ&amp;A6.htm#:~:text=At%20a%20typical%20Earth%20location" target="_blank" rel="noopener">50,000 nT</a> at 100%</aside>
 </article>
 <script>
-const $=id=>document.getElementById(id),pi=Math.PI,T=2*pi,ink='#162f39',gray='#526970',pale='#f0f2f5',rule='#c4d4d2',paper='#fffdf8'
+const $=id=>document.getElementById(id),pi=Math.PI,T=2*pi,ink='#162f39',gray='#526970',rule='#c4d4d2',paper='#fffdf8'
 const colors=getComputedStyle(document.documentElement)
+const plotBackground=colors.getPropertyValue('--plot-background')
 const axonField=colors.getPropertyValue('--axon-field'),earthField=colors.getPropertyValue('--earth-field')
 let c
 function init(id){let el=$(id);c=el.getContext('2d');c.setTransform(2.25,0,0,2.25,0,0);c.fillStyle=paper;c.fillRect(0,0,800,700);c.lineCap='round';c.lineJoin='round'}
@@ -79,7 +81,7 @@ function fieldColor(x,y,radius,b){
 function panel(x,b){
 let y=124,S=31,L=124
 const color=fieldColor(x,y,S,b)
-box(x-L,y-L,2*L,2*L,pale,8)
+box(x-L,y-L,2*L,2*L,plotBackground,8)
 c.save();c.beginPath();c.rect(x-L,y-L,2*L,2*L);c.clip()
 dot(x,y,S,'#b5e3bc');dot(x,y,S,'#33804e',false,1)
 let F=(X,Y)=>{let q=X*X+Y*Y;return (q<=1?(q-1)/2:.5*Math.log(q))+b*X}
