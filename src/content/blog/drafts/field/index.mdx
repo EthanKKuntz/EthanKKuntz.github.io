@@ -7,6 +7,8 @@ pubDate: 'Dec 20 2026'
 ---
 
 import './field.css';
+import earth from './Earth-slider.html?raw';
+import CorticalWaves from './CorticalWaves.astro';
 
 Since [late 2021](https://wiki.qri.org/wiki/Eigenmodes_of_Brain_Activity#:~:text=Solving%20the%20Phenomenal%20Binding%20Problem), Andrés Gómez-Emilsson, [Director of Research](https://heart.qri.org/retreats/2026-tepoz/sasha-putilin/jhana-5-romance-with-the-void.html#:~:text=President%20%26%20Director%20of%20Research) at the Qualia Research Institute, has been developing [a hypothesis](https://www.youtube.com/watch?v=g0YID6XV-PQ) that the topology of the electromagnetic field could solve the [binding and boundary problems](https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2023.1233119/full). Binding here is just the question of how we get two distinct chunks of experience, say, vision and sound, to come together in a single experience. Boundaries are the question of how experiences such as mine and yours remain separate. The intent behind the use of EM field topology in particular is to do this in a way that gives sharp and objective boundaries. I don’t think that this is actually necessary to explain our experiences, but for now, I just want to go over the given hypothesis and raise some issues with its physical plausibility.
 
@@ -72,7 +74,12 @@ There is another immediate problem with the [proposal](https://qri.org/blog/coup
 
 The issue is the [Earth’s magnetic field](https://www.ncei.noaa.gov/products/geomagnetism-frequently-asked-questions#:~:text=Earth%E2%80%99s%20magnetic%20field%20intensity). The Earth’s field is around 5,000 times stronger than the magnetic field induced by our firing neurons. Magnetic fields superpose, and as a consequence, *there are no closed magnetic field loops inside the brain*.[^3]
 
-*[Earth’s field · Earth-slider.html]*
+<iframe
+	class="earth-field"
+	title="How Earth’s magnetic field changes the field lines around an idealized axon"
+	srcdoc={earth}
+	height="740"
+></iframe>
 
 This gives an emphatic no to these magnetic mechanisms. So what theories do I actually endorse? I find panpsychism to be a pretty compelling starting point for investigation,[^4] even if this does not directly answer anything about the structure of typical experience. Then to talk about perception, memory, attention, etc., we need to abstract over physics. This brings us to a natural split — matter and fields.[^5]
 
@@ -84,11 +91,13 @@ So, without matter, we have no scaffolding to shape the field. Without fields, w
 
 In this vein, I’m particularly excited by recent work in the [Steinmetz lab](https://www.science.org/doi/10.1126/science.adx1369) and the [Miller lab](https://doi.org/10.1371/journal.pcbi.1009827) finding [rotating waves](https://doi.org/10.1371/journal.pcbi.1009827.s007) over the cortical surface.[^6] The Steinmetz lab also found corresponding circuitry in the brain, [cut it](https://www.steinmetzlab.net/papers/Ye%20et%20al%20-%202026%20-%20Science.pdf#page=5), and observed a reduction in rotating waves.
 
-*[Cortical waves · Loop Ye-phase-11s.mp4 alongside Ye-Fig2C.png. GIF alternative · Ye-phase-11s.gif]*
+<CorticalWaves>
 
 *[Ye et al.](https://pubmed.ncbi.nlm.nih.gov/42313947/) · [Figure 2C](https://www.steinmetzlab.net/papers/Ye%20et%20al%20-%202026%20-%20Science.pdf#page=4) · [Wave maps](https://www.steinmetzlab.net/papers/Ye%20et%20al%20-%202026%20-%20Science.pdf#page=3) · [Supplementary movies](https://www.science.org/doi/10.1126/science.adx1369#supplementary-materials)*
 
-*[Reference video (lower right, 0–22 s at 2×)](https://www.youtube.com/watch?v=a6W_wshyf9Q) · [Data](https://doi.org/10.6084/m9.figshare.25884259) · [Code](https://github.com/zhiwen10/YE-et-al-2023-spirals)*
+*[Reference video](https://www.youtube.com/watch?v=a6W_wshyf9Q) · [Data](https://doi.org/10.6084/m9.figshare.25884259) · [Code](https://github.com/zhiwen10/YE-et-al-2023-spirals)*
+
+</CorticalWaves>
 
 What might the brain be doing with these waves? [Miller et al.](https://doi.org/10.1523/JNEUROSCI.0711-26.2026) have [an interesting proposal](https://pmc.ncbi.nlm.nih.gov/articles/PMC13492466/#:~:text=In%20this%20view%2C%20rhythmic%20electric%20fields), with direct implications for consciousness.
 
