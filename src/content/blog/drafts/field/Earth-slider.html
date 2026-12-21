@@ -3,7 +3,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>An axon on Earth</title>
 <style>
 :root{--axon-field:#1456c0;--earth-field:#bd2346}
-.axon img{filter:sepia(1) saturate(2.4) contrast(1.1)}
+.axon img{filter:sepia(1) saturate(2.4) hue-rotate(85deg) brightness(.78) contrast(1.1)}
 .axon svg{stroke:var(--axon-field)}
 .axon path{fill:var(--axon-field)}
 .axon-field{color:var(--axon-field)}
@@ -81,7 +81,7 @@ let y=124,S=31,L=124
 const color=fieldColor(x,y,S,b)
 box(x-L,y-L,2*L,2*L,pale,8)
 c.save();c.beginPath();c.rect(x-L,y-L,2*L,2*L);c.clip()
-dot(x,y,S,'#f5db9e');dot(x,y,S,'#b27b29',false,1)
+dot(x,y,S,'#b5e3bc');dot(x,y,S,'#33804e',false,1)
 let F=(X,Y)=>{let q=X*X+Y*Y;return (q<=1?(q-1)/2:.5*Math.log(q))+b*X}
 let levels=[]
 // Contours of the planar stream function. Inside the current the minimum is at (-b,0).
