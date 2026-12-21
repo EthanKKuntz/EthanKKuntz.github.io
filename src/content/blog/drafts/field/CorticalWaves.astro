@@ -7,6 +7,12 @@ import orientations from './Ye-Fig2C.png';
 
 <figure>
 	<div class="panels">
+		<img
+			src={orientations.src}
+			width={orientations.width}
+			height={orientations.height}
+			alt="Axonal orientations in mouse cortex with a color key for orientation"
+		/>
 		<video
 			aria-label="Cortical activity phase in mouse cortex"
 			src={phase}
@@ -17,12 +23,6 @@ import orientations from './Ye-Fig2C.png';
 			playsinline
 			controls
 		></video>
-		<img
-			src={orientations.src}
-			width={orientations.width}
-			height={orientations.height}
-			alt="Axonal orientations in mouse cortex with a color key for orientation"
-		/>
 	</div>
 	<figcaption><slot /></figcaption>
 </figure>
@@ -48,7 +48,7 @@ import orientations from './Ye-Fig2C.png';
 	}
 	.panels {
 		display: grid;
-		grid-template-columns: 1.3fr 1fr;
+		grid-template-columns: 1fr 1.3fr;
 		align-items: center;
 		gap: 0.75rem;
 	}
