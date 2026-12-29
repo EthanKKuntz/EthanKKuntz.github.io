@@ -1,4 +1,6 @@
 ---
+// ABOUTME: Presents the Shepard-Metzler mental rotation task.
+// ABOUTME: Plots response times for matching shapes by rotation angle.
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
@@ -156,6 +158,8 @@ import { SITE_TITLE } from '../../consts';
 </style>
 
 <script>
+	import { chartColors, resultChart } from '../../resultChart';
+
 	const ANGLES = [0, 50, 100, 150];
 	const N_OBJECTS = 48;
 	const dpr = window.devicePixelRatio || 1;
@@ -266,8 +270,10 @@ import { SITE_TITLE } from '../../consts';
 		drawChart();
 	}
 
+	const canvas = resultChart('rt-chart', drawChart);
+
 	function drawChart() {
-		const canvas = document.getElementById('rt-chart') as HTMLCanvasElement;
+		const colors = chartColors();
 		const W = 560, H = 360;
 		canvas.style.width = W + 'px';
 		canvas.style.height = H + 'px';
@@ -294,21 +300,21 @@ import { SITE_TITLE } from '../../consts';
 		const xPos = (a: number) => pad.left + a / 150 * cW;
 		const yPos = (rt: number) => pad.top + cH - (rt - minY) / (maxY - minY) * cH;
 
-		ctx.fillStyle = '#F6F3EE';
+		ctx.fillStyle = colors.background;
 		ctx.fillRect(0, 0, W, H);
 
 		for (let i = 0; i <= 4; i++) {
 			const y = pad.top + i * cH / 4;
-			ctx.strokeStyle = '#D6D1C9'; ctx.lineWidth = 1;
+			ctx.strokeStyle = colors.rule; ctx.lineWidth = 1;
 			ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(pad.left + cW, y); ctx.stroke();
 			const rt = maxY - i * (maxY - minY) / 4;
-			ctx.fillStyle = '#8A8680';
+			ctx.fillStyle = colors.muted;
 			ctx.font = '12px "Instrument Sans", system-ui, sans-serif';
 			ctx.textAlign = 'right';
 			ctx.fillText(Math.round(rt) + 'ms', pad.left - 8, y + 4);
 		}
 
-		ctx.fillStyle = '#8A8680';
+		ctx.fillStyle = colors.muted;
 		ctx.textAlign = 'center';
 		ANGLES.forEach(a => ctx.fillText(a + '°', xPos(a), pad.top + cH + 20));
 		ctx.fillText('Rotation angle', pad.left + cW / 2, pad.top + cH + 44);
@@ -320,12 +326,12 @@ import { SITE_TITLE } from '../../consts';
 		ctx.fillText('Response time (ms)', 0, 0);
 		ctx.restore();
 
-		ctx.strokeStyle = '#D6D1C9'; ctx.lineWidth = 1;
+		ctx.strokeStyle = colors.rule; ctx.lineWidth = 1;
 		ctx.beginPath();
 		ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, pad.top + cH);
 		ctx.lineTo(pad.left + cW, pad.top + cH); ctx.stroke();
 
-		ctx.strokeStyle = '#2D6A4F'; ctx.lineWidth = 2;
+		ctx.strokeStyle = colors.accent; ctx.lineWidth = 2;
 		let started = false;
 		ctx.beginPath();
 		ANGLES.forEach(a => {
@@ -340,7 +346,7 @@ import { SITE_TITLE } from '../../consts';
 		ANGLES.forEach(a => {
 			const v = means[a];
 			if (v !== null) {
-				ctx.fillStyle = '#2D6A4F';
+				ctx.fillStyle = colors.accent;
 				ctx.beginPath();
 				ctx.arc(xPos(a), yPos(v), 5, 0, Math.PI * 2);
 				ctx.fill();

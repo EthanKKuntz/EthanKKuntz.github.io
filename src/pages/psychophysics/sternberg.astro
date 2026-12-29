@@ -1,4 +1,6 @@
 ---
+// ABOUTME: Presents the Sternberg memory scanning task.
+// ABOUTME: Plots response times by set size and estimates scanning speed.
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
@@ -251,6 +253,8 @@ import sternberg1 from '../../assets/sternberg1.gif';
 </style>
 
 <script>
+	import { chartColors, resultChart } from '../../resultChart';
+
 	const DIGITS = [1,2,3,4,5,6,7,8,9];
 	const SET_SIZES = [1,2,3,4,5,6];
 
@@ -390,8 +394,10 @@ import sternberg1 from '../../assets/sternberg1.gif';
 		drawChart();
 	}
 
+	const canvas = resultChart('rt-chart', drawChart);
+
 	function drawChart() {
-		const canvas = document.getElementById('rt-chart') as HTMLCanvasElement;
+		const colors = chartColors();
 		const dpr = window.devicePixelRatio || 1;
 		const W = 560, H = 360;
 		canvas.style.width = W + 'px';
@@ -422,22 +428,22 @@ import sternberg1 from '../../assets/sternberg1.gif';
 		const xPos = (s: number) => pad.left + (s - 1) / 5 * cW;
 		const yPos = (rt: number) => pad.top + cH - (rt - minY) / (maxY - minY) * cH;
 
-		ctx.fillStyle = '#F6F3EE';
+		ctx.fillStyle = colors.background;
 		ctx.fillRect(0, 0, W, H);
 
-		ctx.strokeStyle = '#D6D1C9';
+		ctx.strokeStyle = colors.rule;
 		ctx.lineWidth = 1;
 		for (let i = 0; i <= 4; i++) {
 			const y = pad.top + i * cH / 4;
 			ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(pad.left + cW, y); ctx.stroke();
 			const rt = maxY - i * (maxY - minY) / 4;
-			ctx.fillStyle = '#8A8680';
+			ctx.fillStyle = colors.muted;
 			ctx.font = '12px "Instrument Sans", system-ui, sans-serif';
 			ctx.textAlign = 'right';
 			ctx.fillText(Math.round(rt) + 'ms', pad.left - 8, y + 4);
 		}
 
-		ctx.fillStyle = '#8A8680';
+		ctx.fillStyle = colors.muted;
 		ctx.textAlign = 'center';
 		SET_SIZES.forEach(s => ctx.fillText(String(s), xPos(s), pad.top + cH + 20));
 		ctx.fillText('Set size', pad.left + cW / 2, pad.top + cH + 44);
@@ -449,15 +455,15 @@ import sternberg1 from '../../assets/sternberg1.gif';
 		ctx.fillText('Response time (ms)', 0, 0);
 		ctx.restore();
 
-		ctx.strokeStyle = '#D6D1C9';
+		ctx.strokeStyle = colors.rule;
 		ctx.lineWidth = 1;
 		ctx.beginPath();
 		ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, pad.top + cH);
 		ctx.lineTo(pad.left + cW, pad.top + cH); ctx.stroke();
 
 		const series = [
-			{ data: means.yes, color: '#2D6A4F', label: 'In set (F)' },
-			{ data: means.no,  color: '#8A8680', label: 'Not in set (J)' },
+			{ data: means.yes, color: colors.accent, label: 'In set (F)' },
+			{ data: means.no,  color: colors.muted, label: 'Not in set (J)' },
 		];
 
 		series.forEach(({ data, color }) => {
@@ -489,7 +495,7 @@ import sternberg1 from '../../assets/sternberg1.gif';
 		series.forEach(({ color, label }, i) => {
 			ctx.fillStyle = color;
 			ctx.fillRect(lx, ly + i * 24 - 1, 18, 3);
-			ctx.fillStyle = '#1A1917';
+			ctx.fillStyle = colors.text;
 			ctx.font = '12px "Instrument Sans", system-ui, sans-serif';
 			ctx.textAlign = 'left';
 			ctx.fillText(label, lx + 24, ly + i * 24 + 4);
