@@ -1,4 +1,6 @@
 ---
+// ABOUTME: Supplies metadata, fonts, and global styles for every page.
+// ABOUTME: Applies the visitor's color preference before the page renders.
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
@@ -19,6 +21,49 @@ const { title, description, image } = Astro.props;
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<script is:inline>
+	(() => {
+		const root = document.documentElement;
+		const device = window.matchMedia('(prefers-color-scheme: dark)');
+		let preference;
+		try {
+			const saved = localStorage.getItem('theme');
+			if (saved === 'light' || saved === 'dark') preference = saved;
+		} catch {
+			// Storage can be unavailable in private browsing.
+		}
+
+		function applyTheme() {
+			const theme = preference ?? (device.matches ? 'dark' : 'light');
+			if (root.dataset.theme === theme) return;
+			root.dataset.theme = theme;
+			window.dispatchEvent(new Event('themechange'));
+		}
+
+		applyTheme();
+		device.addEventListener('change', applyTheme);
+		document.addEventListener('DOMContentLoaded', () => {
+			const toggle = document.getElementById('theme-toggle');
+			function updateToggle() {
+				const dark = root.dataset.theme === 'dark';
+				toggle.setAttribute('aria-pressed', String(dark));
+				toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+			}
+			updateToggle();
+			toggle.hidden = false;
+			window.addEventListener('themechange', updateToggle);
+			toggle.addEventListener('click', () => {
+				preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+				applyTheme();
+				try {
+					localStorage.setItem('theme', preference);
+				} catch {
+					// The choice still applies to this page.
+				}
+			});
+		});
+	})();
+</script>
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
 <link rel="apple-touch-icon" href="/favicon.png" />
 <link rel="sitemap" href="/sitemap-index.xml" />

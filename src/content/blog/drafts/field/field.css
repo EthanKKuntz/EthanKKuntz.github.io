@@ -16,20 +16,6 @@
 		max-width: 100%;
 	}
 }
-@media (max-width: 540px) {
-	body:has(.induction) header nav {
-		flex-direction: column;
-		gap: 0.75rem;
-	}
-	body:has(.induction) header nav .nav-links {
-		gap: 3vw;
-		flex-wrap: wrap;
-		justify-content: center;
-	}
-	body:has(.induction) header nav .nav-links a {
-		font-size: min(3.4vw, 0.8rem);
-	}
-}
 
 .footnotes {
 	margin-top: 3em;
