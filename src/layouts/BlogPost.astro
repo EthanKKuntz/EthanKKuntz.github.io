@@ -99,7 +99,9 @@ const { title, description, pubDate, updatedDate, heroImage, privateDraft } = As
 							}
 						</div>
 						{title && <h1>{title}</h1>}
-						<slot name="subtitle" />
+						<slot name="subtitle">
+							{Astro.props.showSubtitle && <p>{description}</p>}
+						</slot>
 						<hr />
 					</div>
 					<slot />

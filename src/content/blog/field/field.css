@@ -1,11 +1,5 @@
 /* ABOUTME: Styles the field article's comparisons, figures and notes. */
 /* ABOUTME: Keeps the reading column and navigation within phone screens. */
-.draft-label {
-	color: light-dark(#b4232d, #ff95aa);
-	font-weight: 700;
-	margin-bottom: 0.75em;
-}
-
 .title :is(h1, p) {
 	text-wrap: balance;
 }
