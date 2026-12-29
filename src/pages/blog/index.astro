@@ -60,6 +60,10 @@ const posts = (await getCollection('blog')).sort(
 				color: var(--heading);
 				line-height: 1;
 			}
+			:global(html[data-theme="dark"]) .title {
+				line-height: 1.2;
+				text-wrap: balance;
+			}
 			.date {
 				margin: 0;
 				color: var(--fg-muted);
@@ -74,6 +78,9 @@ const posts = (await getCollection('blog')).sort(
 			@media (max-width: 720px) {
 				ul {
 					gap: 0.5em;
+				}
+				:global(html[data-theme="dark"]) ul {
+					gap: 1.5rem;
 				}
 				ul li {
 					width: 100%;

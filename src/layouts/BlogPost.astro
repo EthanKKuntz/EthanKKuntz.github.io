@@ -56,6 +56,25 @@ const { title, description, pubDate, updatedDate, heroImage, privateDraft } = As
 			.last-updated-on {
 				font-style: italic;
 			}
+			:global(html[data-theme="dark"]) main {
+				width: 100%;
+			}
+			:global(html[data-theme="dark"]) .prose {
+				max-width: 100%;
+				font-size: 1.05rem;
+				line-height: 1.72;
+			}
+			:global(html[data-theme="dark"]) .title {
+				padding: 0;
+			}
+			:global(html[data-theme="dark"]) .title h1 {
+				font-size: clamp(2rem, 8.5vw, 2.25rem);
+				line-height: 1.15;
+				text-wrap: balance;
+			}
+			:global(html[data-theme="dark"]) .title hr {
+				margin: 1.75rem 0;
+			}
 		</style>
 	</head>
 
