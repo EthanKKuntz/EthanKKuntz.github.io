@@ -8,5 +8,6 @@ const { title, description, pubDate } = frontmatter;
 ---
 
 <BlogPost title={title} description={description} pubDate={new Date(pubDate)} privateDraft>
+	<p slot="subtitle">{description}</p>
 	<Content />
 </BlogPost>

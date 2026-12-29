@@ -6,6 +6,15 @@
 	margin-bottom: 0.75em;
 }
 
+.title :is(h1, p) {
+	text-wrap: balance;
+}
+.title p {
+	font-size: 1.125rem;
+	font-style: italic;
+	line-height: 1.4;
+}
+
 @media (max-width: 720px) {
 	body:has(.induction) main {
 		width: 100%;
