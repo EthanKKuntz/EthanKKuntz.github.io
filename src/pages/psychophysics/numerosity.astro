@@ -1,4 +1,6 @@
 ---
+// ABOUTME: Presents a dot comparison task for estimating number sense.
+// ABOUTME: Reports accuracy by ratio and estimates the Weber fraction.
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
@@ -162,6 +164,8 @@ import { SITE_TITLE } from '../../consts';
 </style>
 
 <script>
+	import { chartColors, resultChart } from '../../resultChart';
+
 	const CANVAS_W = 520, CANVAS_H = 260;
 	const dpr = window.devicePixelRatio || 1;
 
@@ -358,8 +362,10 @@ import { SITE_TITLE } from '../../consts';
 		drawChart();
 	}
 
+	const canvas = resultChart('acc-chart', drawChart);
+
 	function drawChart() {
-		const canvas = document.getElementById('acc-chart') as HTMLCanvasElement;
+		const colors = chartColors();
 		const W = 560, H = 320;
 		canvas.style.width = W + 'px';
 		canvas.style.height = H + 'px';
@@ -377,15 +383,15 @@ import { SITE_TITLE } from '../../consts';
 			return rs.length ? rs.filter(r => r.correct).length / rs.length : null;
 		});
 
-		ctx.fillStyle = '#F6F3EE';
+		ctx.fillStyle = colors.background;
 		ctx.fillRect(0, 0, W, H);
 
 		for (let i = 0; i <= 4; i++) {
 			const pct = i * 25;
 			const y = pad.top + cH - pct / 100 * cH;
-			ctx.strokeStyle = '#D6D1C9'; ctx.lineWidth = 1;
+			ctx.strokeStyle = colors.rule; ctx.lineWidth = 1;
 			ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(pad.left + cW, y); ctx.stroke();
-			ctx.fillStyle = '#8A8680';
+			ctx.fillStyle = colors.muted;
 			ctx.font = '12px "Instrument Sans", system-ui, sans-serif';
 			ctx.textAlign = 'right';
 			ctx.fillText(pct + '%', pad.left - 8, y + 4);
@@ -393,10 +399,10 @@ import { SITE_TITLE } from '../../consts';
 
 		const y75 = pad.top + cH - 0.75 * cH;
 		ctx.setLineDash([4, 4]);
-		ctx.strokeStyle = '#8A8680'; ctx.lineWidth = 1;
+		ctx.strokeStyle = colors.muted; ctx.lineWidth = 1;
 		ctx.beginPath(); ctx.moveTo(pad.left, y75); ctx.lineTo(pad.left + cW, y75); ctx.stroke();
 		ctx.setLineDash([]);
-		ctx.fillStyle = '#8A8680';
+		ctx.fillStyle = colors.muted;
 		ctx.textAlign = 'left';
 		ctx.font = '11px "Instrument Sans", system-ui, sans-serif';
 		ctx.fillText('75%', pad.left + cW + 4, y75 + 4);
@@ -405,23 +411,24 @@ import { SITE_TITLE } from '../../consts';
 		RATIOS.forEach((ratio, idx) => {
 			const acc = accs[idx];
 			const x = pad.left + (idx + 0.5) / RATIOS.length * cW;
-			ctx.fillStyle = '#8A8680';
+			ctx.fillStyle = colors.muted;
 			ctx.textAlign = 'center';
 			ctx.font = '11px "Instrument Sans", system-ui, sans-serif';
 			ctx.fillText(ratio.label, x, pad.top + cH + 20);
 
 			if (acc !== null) {
 				const barH = acc * cH;
-				ctx.fillStyle = '#4A7E9F';
+				const labelInside = acc > 0.12;
+				ctx.fillStyle = colors.accent;
 				ctx.fillRect(x - barW / 2, pad.top + cH - barH, barW, barH);
-				ctx.fillStyle = acc > 0.25 ? '#F6F3EE' : '#1A1917';
+				ctx.fillStyle = labelInside ? colors.background : colors.text;
 				ctx.textAlign = 'center';
 				ctx.font = '11px "Instrument Sans", system-ui, sans-serif';
-				ctx.fillText(Math.round(acc * 100) + '%', x, pad.top + cH - barH + (acc > 0.12 ? 16 : -6));
+				ctx.fillText(Math.round(acc * 100) + '%', x, pad.top + cH - barH + (labelInside ? 16 : -6));
 			}
 		});
 
-		ctx.fillStyle = '#8A8680';
+		ctx.fillStyle = colors.muted;
 		ctx.textAlign = 'center';
 		ctx.font = '12px "Instrument Sans", system-ui, sans-serif';
 		ctx.fillText('Numerosity ratio (smaller : larger)', pad.left + cW / 2, pad.top + cH + 44);
@@ -433,7 +440,7 @@ import { SITE_TITLE } from '../../consts';
 		ctx.fillText('Accuracy', 0, 0);
 		ctx.restore();
 
-		ctx.strokeStyle = '#D6D1C9'; ctx.lineWidth = 1;
+		ctx.strokeStyle = colors.rule; ctx.lineWidth = 1;
 		ctx.beginPath();
 		ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, pad.top + cH);
 		ctx.lineTo(pad.left + cW, pad.top + cH); ctx.stroke();

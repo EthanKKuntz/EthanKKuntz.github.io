@@ -1,4 +1,6 @@
 ---
+// ABOUTME: Displays the site name and primary navigation.
+// ABOUTME: Offers a dark mode toggle alongside the navigation links.
 import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 ---
@@ -12,6 +14,15 @@ import HeaderLink from './HeaderLink.astro';
 			<li><HeaderLink href="/psychophysics">Psychophysics</HeaderLink></li>
 			<li><HeaderLink href="/links">Links</HeaderLink></li>
 		</ul>
+		<button id="theme-toggle" type="button" aria-label="Dark mode" hidden>
+			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path class="moon" d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z" />
+				<g class="sun">
+					<circle cx="12" cy="12" r="4" />
+					<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+				</g>
+			</svg>
+		</button>
 	</nav>
 </header>
 
@@ -24,6 +35,7 @@ import HeaderLink from './HeaderLink.astro';
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
+		gap: 2rem;
 	}
 	.nav-name {
 		font-family: var(--serif);
@@ -37,7 +49,7 @@ import HeaderLink from './HeaderLink.astro';
 		gap: 2.5rem;
 		list-style: none;
 		padding: 0;
-		margin: 0;
+		margin: 0 0 0 auto;
 	}
 	.nav-links :global(a) {
 		font-size: 0.85rem;
@@ -67,8 +79,37 @@ import HeaderLink from './HeaderLink.astro';
 	.nav-links :global(a.active)::after {
 		width: 100%;
 	}
-	@media (max-width: 600px) {
+	#theme-toggle {
+		width: 44px;
+		height: 44px;
+		margin: -6px -12px -6px 0;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: var(--fg);
+		cursor: pointer;
+	}
+	#theme-toggle svg { display: block; margin: auto; }
+	#theme-toggle[aria-pressed="true"] .moon,
+	#theme-toggle[aria-pressed="false"] .sun { display: none; }
+	#theme-toggle:hover {
+		background: color-mix(in srgb, var(--accent) 10%, transparent);
+		color: var(--accent);
+	}
+	#theme-toggle:focus-visible { outline: 2px solid var(--accent); }
+	@media (max-width: 720px) {
 		header { padding: 1.5rem; }
-		.nav-links { gap: 1.5rem; }
+		nav {
+			flex-wrap: wrap;
+			gap: 0.75rem;
+		}
+		.nav-links {
+			order: 1;
+			flex-basis: 100%;
+			gap: 3vw;
+			flex-wrap: wrap;
+			justify-content: space-between;
+		}
+		.nav-links :global(a) { font-size: min(3.4vw, 0.8rem); }
 	}
 </style>

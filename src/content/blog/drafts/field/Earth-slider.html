@@ -14,6 +14,15 @@ body{
   width:100%;max-width:720px;margin:0 auto;box-sizing:border-box;text-align:left;
   padding:clamp(14px,3.2vw,24px);border-block:1px solid var(--rule);
 }
+body[data-theme="dark"]{
+  color-scheme:dark;
+  --cream:#1a1917;--ink:#f1ede5;
+  --hint:#b6b0a6;--rule:#48453f;
+  --green:#87cda6;--blue:#8dbbff;
+  --red:#ff95aa;--cell:#244b39;
+  --wall:#82bd94;--surface:#222321;
+  --edge:#555851;
+}
 *{box-sizing:border-box}
 h1{font:400 clamp(24px,4.5vw,33px)/1.15 'DM Serif Display',Georgia,serif;letter-spacing:-.025em;margin:0 0 19px;color:var(--ink);text-wrap:balance}
 .plots{display:grid;grid-template-columns:.7fr 1fr 1fr;gap:var(--gap);font-weight:600;line-height:1.3}
@@ -94,8 +103,6 @@ a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
 <script>
 const $=id=>document.getElementById(id),pi=Math.PI,T=2*pi,ink='#191b19',gray='#526970',rule='#c4d4d2',paper='#fffdf8'
 const colors=getComputedStyle(document.body)
-const cell=colors.getPropertyValue('--cell'),wall=colors.getPropertyValue('--wall')
-const axonField=colors.getPropertyValue('--blue'),earthField=colors.getPropertyValue('--red')
 let c
 function init(id){let el=$(id);c=el.getContext('2d');c.setTransform(2.25,0,0,2.25,0,0);c.fillStyle=paper;c.fillRect(0,0,800,700);c.lineCap='round';c.lineJoin='round'}
 function txt(s,x,y,z=17,col=ink,b=400,align='left',ser=false){c.fillStyle=col;c.font=b+' '+z+'px '+(ser?'Georgia,serif':'Liberation Sans,Arial,sans-serif');c.textAlign=align;c.fillText(s,x,y)}
@@ -111,6 +118,7 @@ function arrow(x,y,ang,col,size){
 }
 // Hue tracks the relative magnitudes of the two fields. Contours follow their vector sum.
 function fieldColor(x,y,radius,b){
+ const axonField=colors.getPropertyValue('--blue'),earthField=colors.getPropertyValue('--red')
  if(!b)return axonField
  const gradient=c.createRadialGradient(x,y,0,x,y,6*radius)
  for(let r=0;r<=6;r+=.125){
@@ -121,6 +129,7 @@ function fieldColor(x,y,radius,b){
  return gradient
 }
 function panel(x,b){
+const cell=colors.getPropertyValue('--cell'),wall=colors.getPropertyValue('--wall')
 let y=124,S=31,L=124
 // Use one reference width because the grid can round adjacent plots to different pixels.
 const weight=Math.max(1.7,2*L/$('left').clientWidth)
@@ -161,7 +170,7 @@ for(let lev of levels){
  stroke(color,weight)
  if(ar){let [X,Y]=ar,Q=Math.max(1,X*X+Y*Y);arrow(x+X*S,y-Y*S,Math.atan2(-b-X/Q,-Y/Q),color,Math.max(5.5,2.5*weight))}
 }
-dot(x,y,4,ink);c.restore()
+dot(x,y,4,colors.getPropertyValue('--ink'));c.restore()
 }
 
 function draw(id,b){
@@ -199,7 +208,12 @@ function drawFields(){
   draw('left',0)
   render(+slider.value)
 }
-drawFields()
+function applyTheme(){
+  document.body.dataset.theme=parent.document.documentElement.dataset.theme
+  drawFields()
+}
+applyTheme()
+parent.addEventListener('themechange',applyTheme)
 window.addEventListener('resize',drawFields)
 if (window.frameElement) {
   // Keep the full width while the frame adapts to the plot height.

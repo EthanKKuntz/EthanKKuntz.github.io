@@ -1,7 +1,7 @@
 /* ABOUTME: Styles the field article's comparisons, figures and notes. */
 /* ABOUTME: Keeps the reading column and navigation within phone screens. */
 .draft-label {
-	color: #b4232d;
+	color: light-dark(#b4232d, #ff95aa);
 	font-weight: 700;
 	margin-bottom: 0.75em;
 }
@@ -23,20 +23,6 @@
 	}
 	body:has(.induction) .prose {
 		max-width: 100%;
-	}
-}
-@media (max-width: 540px) {
-	body:has(.induction) header nav {
-		flex-direction: column;
-		gap: 0.75rem;
-	}
-	body:has(.induction) header nav .nav-links {
-		gap: 3vw;
-		flex-wrap: wrap;
-		justify-content: center;
-	}
-	body:has(.induction) header nav .nav-links a {
-		font-size: min(3.4vw, 0.8rem);
 	}
 }
 
@@ -79,7 +65,7 @@
 	white-space: nowrap;
 }
 .induction tbody tr:first-child {
-	background: #2d6a4f0d;
+	background: color-mix(in srgb, var(--accent) 7%, transparent);
 	font-weight: 600;
 }
 .induction details {
